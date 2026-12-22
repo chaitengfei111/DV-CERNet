@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+
+# Training and evaluation outputs
+test_results/
+results/*/
+results/isic2017_smoke/
+*.log
+
+# Local datasets and environments
+data/
+.venv/
+venv/
+conda-env/
