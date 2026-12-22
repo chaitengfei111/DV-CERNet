@@ -1,8 +1,6 @@
 # DV-CERNet
 
-DV-CERNet is a skin lesion segmentation model. Its four-stage residual encoder and decoder use HGCLA for cross-stage feature fusion, DMSCE at the bottleneck, SkipGate on the decoder skip connections, and RGBR before the mask prediction head.
-
-During training, the original and contrast-enhanced views share the same network. Evaluation uses the original view. The default training objective uses segmentation, auxiliary segmentation, reliability, and dual-view contrastive supervision. The two explicit boundary loss weights are zero. The reliability target still uses a mask-derived edge cue.
+This repository provides the code for  DV-CERNet, covering environment setup, dependency installation, dataset preparation, model training, and segmentation evaluation.
 
 ## Installation
 
@@ -49,7 +47,7 @@ The report includes metrics in `metrics.json` and `metrics.txt` under the checkp
 
 ### ISIC 2017 checkpoint results
 
-The command above evaluated 600 test images at a probability threshold of 0.50.
+The command above evaluated 600 test images.
 Global Dice and foreground IoU pool pixel counts across the test split. Per-image metrics average one score per test image.
 
 | Metric | Report field | Score |
@@ -98,7 +96,4 @@ python "test_full_metrics - 2017.py" --checkpoint results/checkpoints/best_dice.
 
 The reported global Dice is `dsc_global`; mean per-image Dice is `dsc_image_mean`. The evaluation also reports foreground IoU, mean per-image IoU, mIoU, HD95, ASSD, parameter count, and FLOPs. The captured training configuration contains a machine-specific data path. Pass `--data-root` explicitly when evaluating or training on another machine.
 
-## License
-
-Add the license required by the paper, the project contributors, and any reused source code before public release. Check the licenses of all upstream components and datasets before redistributing weights or sample data.
 
